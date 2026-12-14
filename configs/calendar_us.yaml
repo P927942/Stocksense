@@ -1,0 +1,21 @@
+# Event calendar used to build festival features for the M5 (US) data.
+# source: m5 -> dates are read from M5's calendar.csv by event name.
+# intensity: 0..1, how strongly the event is expected to move demand.
+# pre_window: days before the event when shopping ramps up.
+
+name: United States (M5)
+events:
+  - {name: Thanksgiving,     source: m5, intensity: 1.0, pre_window: 7}
+  - {name: Christmas,        source: m5, intensity: 1.0, pre_window: 14}
+  - {name: NewYear,          source: m5, intensity: 0.6, pre_window: 4}
+  - {name: SuperBowl,        source: m5, intensity: 0.7, pre_window: 5}
+  - {name: IndependenceDay,  source: m5, intensity: 0.6, pre_window: 5}
+  - {name: Easter,           source: m5, intensity: 0.5, pre_window: 5}
+  - {name: Halloween,        source: m5, intensity: 0.5, pre_window: 7}
+  - {name: LaborDay,         source: m5, intensity: 0.4, pre_window: 3}
+  - {name: MemorialDay,      source: m5, intensity: 0.4, pre_window: 3}
+  - {name: "Mother's day",   source: m5, intensity: 0.4, pre_window: 3}
+  - {name: ValentinesDay,    source: m5, intensity: 0.4, pre_window: 3}
+  - {name: "Father's day",   source: m5, intensity: 0.3, pre_window: 3}
+  - {name: "Eid al-Fitr",    source: m5, intensity: 0.3, pre_window: 3}
+  - {name: EidAlAdha,        source: m5, intensity: 0.3, pre_window: 3}

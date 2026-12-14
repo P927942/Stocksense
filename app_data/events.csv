@@ -1,0 +1,42 @@
+name,date,intensity,pre_window
+Father's day,2013-06-16,0.3,3
+IndependenceDay,2013-07-04,0.6,5
+Eid al-Fitr,2013-08-08,0.3,3
+LaborDay,2013-09-02,0.4,3
+EidAlAdha,2013-10-15,0.3,3
+Halloween,2013-10-31,0.5,7
+Thanksgiving,2013-11-28,1.0,7
+Christmas,2013-12-25,1.0,14
+NewYear,2014-01-01,0.6,4
+SuperBowl,2014-02-02,0.7,5
+ValentinesDay,2014-02-14,0.4,3
+Easter,2014-04-20,0.5,5
+Mother's day,2014-05-11,0.4,3
+MemorialDay,2014-05-26,0.4,3
+Father's day,2014-06-15,0.3,3
+IndependenceDay,2014-07-04,0.6,5
+Eid al-Fitr,2014-07-29,0.3,3
+LaborDay,2014-09-01,0.4,3
+EidAlAdha,2014-10-04,0.3,3
+Halloween,2014-10-31,0.5,7
+Thanksgiving,2014-11-27,1.0,7
+Christmas,2014-12-25,1.0,14
+NewYear,2015-01-01,0.6,4
+SuperBowl,2015-02-01,0.7,5
+ValentinesDay,2015-02-14,0.4,3
+Easter,2015-04-05,0.5,5
+Mother's day,2015-05-10,0.4,3
+MemorialDay,2015-05-25,0.4,3
+Father's day,2015-06-21,0.3,3
+IndependenceDay,2015-07-04,0.6,5
+Eid al-Fitr,2015-07-18,0.3,3
+LaborDay,2015-09-07,0.4,3
+EidAlAdha,2015-09-24,0.3,3
+Halloween,2015-10-31,0.5,7
+Thanksgiving,2015-11-26,1.0,7
+Christmas,2015-12-25,1.0,14
+NewYear,2016-01-01,0.6,4
+SuperBowl,2016-02-07,0.7,5
+ValentinesDay,2016-02-14,0.4,3
+Easter,2016-03-27,0.5,5
+Mother's day,2016-05-08,0.4,3

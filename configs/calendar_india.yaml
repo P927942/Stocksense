@@ -1,0 +1,43 @@
+# Indian festival calendar for using StockSense on Indian retail data.
+# Swap it in with: calendar_config: configs/calendar_india.yaml
+# Dates are national/most-observed dates. Several festivals follow the lunar calendar
+# and vary by region by a day: verify against your state's gazetted holiday list before use.
+
+name: India
+events:
+  - name: Diwali
+    intensity: 1.0
+    pre_window: 14
+    dates: ["2024-11-01", "2025-10-20", "2026-11-08"]
+  - name: Dussehra
+    intensity: 0.7
+    pre_window: 7
+    dates: ["2024-10-12", "2025-10-02", "2026-10-20"]
+  - name: Holi
+    intensity: 0.7
+    pre_window: 5
+    dates: ["2024-03-25", "2025-03-14", "2026-03-04"]
+  - name: Eid al-Fitr
+    intensity: 0.7
+    pre_window: 7
+    dates: ["2024-04-11", "2025-03-31", "2026-03-21"]
+  - name: Raksha Bandhan
+    intensity: 0.5
+    pre_window: 5
+    dates: ["2024-08-19", "2025-08-09", "2026-08-28"]
+  - name: Pongal / Makar Sankranti
+    intensity: 0.5
+    pre_window: 4
+    dates: ["2024-01-15", "2025-01-14", "2026-01-14"]
+  - name: Onam
+    intensity: 0.5
+    pre_window: 7
+    dates: ["2024-09-15", "2025-09-05", "2026-08-26"]
+  - name: Christmas
+    intensity: 0.4
+    pre_window: 7
+    dates: ["2024-12-25", "2025-12-25", "2026-12-25"]
+  - name: Independence Day sales
+    intensity: 0.4
+    pre_window: 3
+    dates: ["2024-08-15", "2025-08-15", "2026-08-15"]

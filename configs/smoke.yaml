@@ -1,0 +1,14 @@
+# Fast end-to-end check (~1 minute): one small category, tiny models. Used by CI and `make smoke`.
+extends: configs/base.yaml
+paths:
+  outputs: data/processed/smoke_outputs
+scope:
+  categories: [HOBBIES]
+model:
+  point_rounds: 20
+  quantile_rounds: 10
+  ablation_groups: [festival]
+  ablation_folds: ["2015-11-08"]
+  shap_sample_rows: 2000
+backtest:
+  bootstrap_samples: 100

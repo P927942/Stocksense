@@ -1,0 +1,76 @@
+# StockSense pipeline configuration.
+# Every number the pipeline uses lives here or in costs.yaml / calendar_*.yaml.
+
+project: stocksense
+seed: 42
+
+paths:
+  raw: data/raw              # put the M5 CSVs here (calendar, sales_train_evaluation, sell_prices)
+  processed: data/processed  # cached panel (git-ignored)
+  outputs: app_data          # small artefacts the Streamlit app reads (committed)
+
+costs_config: configs/costs.yaml
+calendar_config: configs/calendar_us.yaml
+
+scope:
+  # Default run: store CA_1, all 3,049 products (all categories, all demand types).
+  # Set stores: null to run all 10 stores (30,490 series; needs ~32 GB RAM).
+  stores: [CA_1]
+  categories: null
+  history_start: "2013-06-01"   # enough history for 364-day lags before the first training window
+
+features:
+  min_lag: 14                   # every feature uses data at least 14 days old -> valid for horizons 1..14
+  lags: [14, 21, 28, 35, 42, 364]
+  rolling_windows: [7, 28, 56, 112]
+
+backtest:
+  train_days: 548               # ~18 months of training rows per fold
+  test_days: 28
+  predict_days: 42              # each fold model also predicts 14 days past its test window (inventory look-ahead)
+  review_every: 7               # forecasts are issued weekly inside each test window
+  eval_horizon: 7               # headline metrics: each test day scored once, from its weekly origin
+  max_horizon: 14
+  # Seven contiguous 28-day folds: Nov 2015 to May 2016 (the final M5 evaluation window is the last fold).
+  cutoffs: ["2015-11-08", "2015-12-06", "2016-01-03", "2016-01-31", "2016-02-28", "2016-03-27", "2016-04-24"]
+  calibration_folds: 1          # first fold only calibrates safety stock; inventory is simulated on the rest
+  bootstrap_samples: 1000
+
+model:
+  point_params:
+    objective: tweedie
+    tweedie_variance_power: 1.1
+    learning_rate: 0.06
+    num_leaves: 127
+    min_data_in_leaf: 100
+    feature_fraction: 0.8
+    bagging_fraction: 0.7
+    bagging_freq: 1
+    lambda_l2: 1.0
+    max_bin: 127
+    verbose: -1
+  point_rounds: 500
+  quantiles: [0.1, 0.5, 0.9]
+  quantile_params:
+    learning_rate: 0.08
+    num_leaves: 63
+    min_data_in_leaf: 200
+    feature_fraction: 0.8
+    bagging_fraction: 0.7
+    bagging_freq: 1
+    max_bin: 127
+    verbose: -1
+  quantile_rounds: 250
+  ablation_groups: [festival, price_promo, lags_rolling]
+  ablation_folds: ["2015-11-08", "2015-12-06", "2016-04-24"]
+  shap_sample_rows: 30000
+
+stockout_mask:
+  # A run of zero sales is flagged as a probable empty shelf when a Poisson process
+  # at the item's usual rate would almost never produce it: rate * run_length > threshold.
+  min_run: 7
+  poisson_threshold: 7.0
+
+demand_classes:
+  adi_cut: 1.32
+  cv2_cut: 0.49

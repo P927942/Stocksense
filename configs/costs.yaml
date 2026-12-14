@@ -1,0 +1,14 @@
+# Inventory assumptions. M5 has no cost data, so these are stated assumptions.
+# Change them here; the pipeline and the app both read this file.
+
+lead_time_days: 3              # order placed on day t arrives at the start of day t + 3
+review_period_days: 7          # weekly ordering
+holding_cost_annual_pct: 0.25  # 25% of the item's price per year
+stockout_cost_pct_of_price: 0.30  # lost margin per unit of unmet demand
+order_fixed_cost: 0.0          # per order placed (USD); 0 = ignore
+target_service_level: 0.95
+service_levels: [0.80, 0.85, 0.90, 0.95, 0.975, 0.99]
+warmup_days: 14                # excluded from the cost totals while stock levels settle
+sensitivity:
+  lead_times: [1, 3, 5, 7]
+  stockout_cost_pcts: [0.15, 0.30, 0.60]

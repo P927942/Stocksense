@@ -1,0 +1,144 @@
+{
+  "scope": {
+    "stores": [
+      "CA_1"
+    ],
+    "series": 3049,
+    "history_start": "2013-06-01",
+    "test_start": "2015-11-09",
+    "test_end": "2016-05-22",
+    "folds": 7
+  },
+  "data_quality": {
+    "checks": {
+      "dates_contiguous": true,
+      "no_negative_sales": true,
+      "sales_finite": true,
+      "ids_unique": true,
+      "prices_positive": true,
+      "calendar_aligned": true
+    },
+    "n_series": 3049,
+    "n_days": 1087,
+    "first_date": "2013-06-01",
+    "last_date": "2016-05-22",
+    "total_units": 4777436.0,
+    "inactive_cells_removed_pct": 6.69485191730409,
+    "zero_sales_pct_active": 55.58343772979888,
+    "missing_price_pct_active": 0.0,
+    "series_never_sold": 0,
+    "probable_stockout_cells_pct_active": 16.063786509928605
+  },
+  "runtime_minutes": 46.3,
+  "costs": {
+    "lead_time_days": 3,
+    "review_period_days": 7,
+    "holding_cost_annual_pct": 0.25,
+    "stockout_cost_pct_of_price": 0.3,
+    "order_fixed_cost": 0.0,
+    "target_service_level": 0.95,
+    "service_levels": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "warmup_days": 14,
+    "sensitivity": {
+      "lead_times": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "stockout_cost_pcts": [
+        0.15,
+        0.3,
+        0.6
+      ]
+    }
+  },
+  "forecast": {
+    "all": {
+      "naive": {
+        "WAPE": 0.8871771603830989,
+        "MASE": 1.2579783215752174,
+        "bias": -0.0028114554499208033,
+        "WAPE_vs_naive_pct": 0.0
+      },
+      "ma28": {
+        "WAPE": 0.7499415050833592,
+        "MASE": 1.1015014734722715,
+        "bias": -0.009880542243057261,
+        "WAPE_vs_naive_pct": -15.468799404222588
+      },
+      "tsb": {
+        "WAPE": 0.7480613195708207,
+        "MASE": 1.1028241164115606,
+        "bias": 0.02004982273048909,
+        "WAPE_vs_naive_pct": -15.680728384870225
+      },
+      "lgbm": {
+        "WAPE": 0.8220350092492518,
+        "MASE": 1.2984824303116604,
+        "bias": 0.1262182076677334,
+        "WAPE_vs_naive_pct": -7.342631668484067
+      }
+    },
+    "instock": {
+      "naive": {
+        "WAPE": 0.8660736582569211,
+        "MASE": 1.2252903559078125,
+        "bias": -0.02391495757609864,
+        "WAPE_vs_naive_pct": 0.0
+      },
+      "ma28": {
+        "WAPE": 0.7152341159618997,
+        "MASE": 1.0481816698863495,
+        "bias": -0.04458793136451688,
+        "WAPE_vs_naive_pct": -17.416479632760606
+      },
+      "tsb": {
+        "WAPE": 0.7190653779595895,
+        "MASE": 1.0576533632496705,
+        "bias": -0.00894611888074204,
+        "WAPE_vs_naive_pct": -16.974108252316977
+      },
+      "lgbm": {
+        "WAPE": 0.6908019825915898,
+        "MASE": 1.0386743476174165,
+        "bias": -0.005014818989928613,
+        "WAPE_vs_naive_pct": -20.237502202536326
+      }
+    },
+    "interval_80_coverage": 0.8627351891888274
+  },
+  "inventory": {
+    "target_service_level": 0.95,
+    "best_policy": "lgbm_normal",
+    "cost_saving_vs_naive_same_fill_pct": 6.9732413562185736,
+    "cost_saving_vs_naive_same_target_pct": 24.585350120708483,
+    "inventory_value_saving_same_fill_pct": 17.134710816443153,
+    "best_fill_rate": 0.973104964822831,
+    "naive_fill_rate": 0.9560432856026746,
+    "oracle_cost_gap_closed_pct": 27.366225861048477,
+    "by_policy": {
+      "lgbm_normal": {
+        "cost_saving_same_fill_pct": 6.9732413562185736,
+        "inventory_value_saving_same_fill_pct": 17.134710816443153,
+        "cost_saving_same_target_pct": 24.585350120708483,
+        "fill_rate": 0.973104964822831,
+        "oracle_gap_closed_pct": 27.366225861048477
+      },
+      "lgbm_conformal": {
+        "cost_saving_same_fill_pct": 4.281384451311554,
+        "inventory_value_saving_same_fill_pct": 11.20270312956203,
+        "cost_saving_same_target_pct": 18.53904339865613,
+        "fill_rate": 0.9691385622729184,
+        "oracle_gap_closed_pct": 20.636014797611647
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+data/raw/*
+data/processed/
+!data/raw/README.md
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+mlruns/
+.venv/
+.DS_Store

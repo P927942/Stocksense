@@ -1,0 +1,6 @@
+# Full pipeline (training, backtest, simulation) and development tools
+-r requirements.txt
+lightgbm>=4.3
+pytest>=8
+ruff>=0.5
+# optional experiment tracking: pip install mlflow
