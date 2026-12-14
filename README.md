@@ -4,7 +4,7 @@
 
 > On 3,049 products in store CA_1, over 7 rolling backtest folds (Nov 2015 to May 2016), a LightGBM order-up-to policy cut **total inventory cost by 7.0%** and **average stock held by 17.1%** versus a seasonal-naive policy delivering the same fill rate. At the same 95% service target it delivered a **97.3% fill rate vs 95.6%** for **24.6% lower cost**.
 
-`[Live demo](https://your-app.streamlit.app)` · Python · LightGBM · NumPy/pandas · Streamlit · Plotly · pytest · Docker · GitHub Actions
+`[Live demo](https://stocksense-cw4mhr3rtk98tbtgkjggt7.streamlit.app/)` · Python · LightGBM · NumPy/pandas · Streamlit · Plotly · pytest · Docker · GitHub Actions
 
 ![Overview page](docs/screenshots/overview.png)
 
